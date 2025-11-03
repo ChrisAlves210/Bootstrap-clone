@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Package Tracking Demo</title>
+    <meta name="description" content="Bootstrap-based tracking page demo you can adapt to your design." />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-body-tertiary">
+    <!-- Mini utility navbar -->
+    <nav class="navbar navbar-expand small bg-body-secondary border-bottom py-1" aria-label="Utility navigation">
+      <div class="container">
+        <ul class="navbar-nav me-auto gap-2">
+          <li class="nav-item"><a class="nav-link py-1" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link py-1" href="#track">Track</a></li>
+          <li class="nav-item"><a class="nav-link py-1" href="#history">History</a></li>
+        </ul>
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link py-1" href="#help">Help</a></li>
+        </ul>
+      </div>
+    </nav>
+  
+    <!-- Primary navbar  -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="#">MyTrack</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav" aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="primaryNav" class="collapse navbar-collapse">
+          <a class="btn btn-primary btn-sm me-lg-3 my-2 my-lg-0" href="#track"><i class="bi bi-lightning-charge me-1"></i>Quick Tools</a>
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-pills gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="#">Send</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Receive</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Business</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">International</a></li>
+            <li class="nav-item"><a class="nav-link" href="#help">Help</a></li>
+          </ul>
+          <form class="d-flex" role="search">
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+              <input class="form-control" type="search" placeholder="Search or Enter a Tracking Number" aria-label="Search tracking number">
+            </div>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-4">
+      <!-- Page title -->
+      <header class="mb-3">
+        <h1 class="h3 mb-1">Tracking</h1>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="fs-6 text-primary fw-semibold" id="trackingNumberDisplay">—</div>
+          <button class="btn btn-outline-secondary btn-sm" id="copyTracking"><i class="bi bi-clipboard"></i> Copy</button>
+          <a href="#" class="link-primary small">Add to Informed Delivery</a>
+        </div>
+      </header>
+
+  <!-- Big expected date -->
+  <div id="expectedHeadline" class="display-6 fw-bold mb-3">Expected October 24th</div>
+
+      <!-- Banner / promo area placeholder with responsive image -->
+      <div class="mb-4">
+        <img src="https://via.placeholder.com/1200x200" class="img-fluid rounded mb-3" alt="Promotional banner placeholder">
+        <div class="d-flex align-items-center gap-3">
+          <a class="btn btn-primary" href="#track"><i class="bi bi-box-seam me-1"></i>Track Packages</a>
+          <div class="small text-body-secondary">Get delivery updates and notifications on your packages.</div>
+        </div>
+      </div>
+
+      <!-- Latest update -->
+      <section class="mb-4">
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <div class="card shadow-sm border-start border-5 border-success-subtle">
+              <div class="card-body">
+                <h2 class="h6 text-success mb-2">Latest Update</h2>
+                <p class="mb-2 small" id="latestUpdate">Your item was picked up at the post office at 12:26 pm on October 24, 2025 in SAN RAFAEL, CA 94915.</p>
+                <a href="#" class="small">Get More Out of Tracking</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex align-items-start gap-2 mb-1">
+                  <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                  <div>
+                    <div class="fw-semibold text-success">Delivered</div>
+                    <div class="small text-body-secondary" id="deliveredSub">Delivered, Individual Picked Up at Post Office</div>
+                  </div>
+                </div>
+                <div class="small text-body-secondary mb-1" id="deliveredLoc">SAN RAFAEL, CA 94915</div>
+                <div class="small text-body-secondary" id="deliveredTime">October 24, 2025, 12:26 pm</div>
+                <div class="mt-3"><a class="small" href="#history">See All Tracking History</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expandable sections (accordion) -->
+      <section class="mb-4">
+        <div class="accordion accordion-flush" id="infoAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingUpdates">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUpdates" aria-expanded="false" aria-controls="collapseUpdates">
+                Text & Email Updates
+              </button>
+            </h2>
+            <div id="collapseUpdates" class="accordion-collapse collapse" aria-labelledby="headingUpdates" data-bs-parent="#infoAccordion">
+              <div class="accordion-body small text-body-secondary">Get automatic delivery updates via SMS or email.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingPlus">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePlus" aria-expanded="false" aria-controls="collapsePlus">
+                Tracking Plus®
+              </button>
+            </h2>
+            <div id="collapsePlus" class="accordion-collapse collapse" aria-labelledby="headingPlus" data-bs-parent="#infoAccordion">
+              <div class="accordion-body small text-body-secondary">Extend access to tracking history and delivery information.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingProduct">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseProduct" aria-expanded="false" aria-controls="collapseProduct">
+                Product Information
+              </button>
+            </h2>
+            <div id="collapseProduct" class="accordion-collapse collapse" aria-labelledby="headingProduct" data-bs-parent="#infoAccordion">
+              <div class="accordion-body small text-body-secondary">Service level, weight, and other shipment details.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Track another -->
+      <section class="mb-4">
+        <label for="anotherTracking" class="form-label small">Track Another Package</label>
+        <div class="input-group">
+          <input id="anotherTracking" type="text" class="form-control" placeholder="Enter tracking or barcode numbers">
+          <button class="btn btn-outline-secondary" id="anotherGo" type="button"><i class="bi bi-search"></i></button>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section id="help" class="text-center my-5">
+        <h2 class="h5">Need More Help?</h2>
+        <p class="text-body-secondary small">Contact tracking support for further assistance.</p>
+        <a href="#" class="btn btn-outline-primary">FAQs</a>
+      </section>
+    </main>
+
+    <footer class="border-top bg-white">
+      <div class="container py-5">
+        <div class="row">
+          <div class="col-12 col-md-3 mb-4">
+            <img src="https://via.placeholder.com/180x48?text=LOGO" class="img-fluid mb-3" alt="Logo">
+            <p class="small text-body-secondary mb-0">Helpful links and resources for your account and shipping needs.</p>
+          </div>
+
+          <div class="col-6 col-md-2 mb-4">
+            <h6 class="text-uppercase fw-bold text-primary">Helpful Links</h6>
+            <ul class="list-unstyled small">
+              <li><a class="text-body text-decoration-none" href="#">Contact Us</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Site Index</a></li>
+              <li><a class="text-body text-decoration-none" href="#">FAQs</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Feedback</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-2 mb-4">
+            <h6 class="text-uppercase fw-bold text-primary">On About</h6>
+            <ul class="list-unstyled small">
+              <li><a class="text-body text-decoration-none" href="#">About Home</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Newsroom</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Service Updates</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Forms & Publications</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-2 mb-4">
+            <h6 class="text-uppercase fw-bold text-primary">Other Sites</h6>
+            <ul class="list-unstyled small">
+              <li><a class="text-body text-decoration-none" href="#">Business Gateway</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Postal Inspectors</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Inspector General</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Postal Explorer</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-md-3 mb-4">
+            <h6 class="text-uppercase fw-bold text-primary">Legal Information</h6>
+            <ul class="list-unstyled small">
+              <li><a class="text-body text-decoration-none" href="#">Privacy Policy</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Terms of Use</a></li>
+              <li><a class="text-body text-decoration-none" href="#">FOIA</a></li>
+              <li><a class="text-body text-decoration-none" href="#">Accessibility</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+          <div class="small text-body-secondary">Copyright © 2025 MyTrack. All Rights Reserved.</div>
+          <div class="d-flex align-items-center gap-3">
+            <a href="#" class="text-body"><i class="bi bi-facebook fs-4"></i></a>
+            <a href="#" class="text-body"><i class="bi bi-instagram fs-4"></i></a>
+            <a href="#" class="text-body"><i class="bi bi-pinterest fs-4"></i></a>
+            <a href="#" class="text-body"><i class="bi bi-x fs-4"></i></a>
+            <a href="#" class="text-body"><i class="bi bi-youtube fs-4"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS (bundle includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- App script -->
+    <script src="./script.js" defer></script>
+  </body>
+</html>
